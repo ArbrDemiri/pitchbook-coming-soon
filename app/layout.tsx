@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
-import './globals.css';
+import { Analytics } from '@vercel/analytics/react';
+
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,7 +30,9 @@ export default function RootLayout({
     <html lang="sq" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen bg-primary font-sans text-slate-100 overflow-x-hidden">
         {children}
+        <Analytics />
       </body>
     </html>
   );
-}
+} 
+     
