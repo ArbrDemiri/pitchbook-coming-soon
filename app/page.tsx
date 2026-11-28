@@ -1,5 +1,5 @@
 import { CountdownTimer } from '@/components/CountdownTimer';
-
+import './globals.css';
 export default function ComingSoonPage() {
   const currentYear = new Date().getFullYear();
 
