@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #202734;
+  --color-secondary: #36415a;
+  --color-accent: #b7d894;
+  --color-light-accent: #e0f8c7;
+}
+
+body {
+  background-color: #202734;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #b7d894;
+  color: #202734;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes drawPitch {
+  0% {
+    stroke-dashoffset: 2600;
+    opacity: 0.03;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.12;
+  }
+  100% {
+    stroke-dashoffset: -2600;
+    opacity: 0.03;
+  }
+}
+
+@keyframes beamPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes digitPop {
+  0% {
+    transform: scale(0.88) translateY(4px);
+    opacity: 0.55;
+  }
+  60% {
+    transform: scale(1.06) translateY(-1px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.delay-2 {
+  animation-delay: 0.24s;
+}
+
+.delay-3 {
+  animation-delay: 0.36s;
+}
+
+.shimmer-accent {
+  background: linear-gradient(90deg, #b7d894 0%, #e0f8c7 45%, #b7d894 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 5s ease-in-out infinite;
+}
+
+.pitch-line-anim {
+  stroke-dasharray: 2600;
+  animation: drawPitch 16s linear infinite;
+}
+
+.beam-glow {
+  animation: beamPulse 7s ease-in-out infinite;
+}
+
+.orbit-ring {
+  animation: orbitSpin 12s linear infinite;
+}
+
+.digit-pop {
+  animation: digitPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timer-glass {
+  background: radial-gradient(
+    circle at top,
+    rgba(54, 65, 90, 0.78),
+    rgba(32, 39, 52, 0.92)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .shimmer-accent,
+  .pitch-line-anim,
+  .beam-glow,
+  .orbit-ring,
+  .digit-pop {
+    animation: none !important;
+  }
+}
